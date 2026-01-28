@@ -2,9 +2,13 @@
 <sdf version="1.8">
     <model name="crazyflie">
         <pose>0 0 0.0 0 0 3.14</pose>
+        <plugin filename="ignition-gazebo-label-system"
+          name="ignition::gazebo::systems::Label">
+            <label>255</label>
+        </plugin>
         <link name="crazyflie/body">
         <inertial>
-            <pose frame="">0 0 0 0 0 0</pose>
+            <pose>0 0 0 0 0 0</pose>
             <mass>0.025</mass>
             <inertia>
                 <ixx>0.000016572</ixx>
@@ -16,7 +20,7 @@
             </inertia>
         </inertial>
         <collision name="crazyflie/body_collision">
-            <pose frame="">0 0 0 0 0 0</pose>
+            <pose>0 0 0 0 0 0</pose>
             <geometry>
                 <box>
                     <size>0.10 0.10 0.03</size>
@@ -24,7 +28,7 @@
             </geometry>
         </collision>
         <visual name="crazyflie/body_visual">
-            <pose frame="">0 0 0 0 -0 0</pose>
+            <pose>0 0 0 0 -0 0</pose>
             <geometry>
                 <mesh>
                     <scale>1 1 1</scale>
@@ -32,11 +36,50 @@
                 </mesh>
             </geometry>
         </visual>
+        <sensor name="imu_sensor" type="imu">
+            <always_on>1</always_on>
+            <update_rate>1000</update_rate>
+            <imu>
+                <angular_velocity>
+                <noise type="gaussian">
+                    <mean>0</mean>
+                    <stddev>0.00025</stddev> <!-- ~0.014°/s/√Hz scaled to 1000Hz -->
+                </noise>
+                <bias_mean>0</bias_mean>
+                <bias_stddev>0.1</bias_stddev> <!-- ~±1°/s typical -->
+                </angular_velocity>
+                <linear_acceleration>
+                <noise type="gaussian">
+                    <mean>0</mean>
+                    <stddev>0.002</stddev> <!-- ~230µg/√Hz scaled to 1000Hz -->
+                </noise>
+                <bias_mean>0</bias_mean>
+                <bias_stddev>0.02</bias_stddev> <!-- ~±20mg typical -->
+                </linear_acceleration>
+            </imu>
+            <visualize>false</visualize>
+            <topic>imu</topic>
+        </sensor>
+        <sensor name="air_pressure_sensor" type="air_pressure">
+          <always_on>1</always_on>
+          <update_rate>30</update_rate>
+          <visualize>false</visualize>
+          <topic>aps</topic>
+          <air_pressure>
+            <reference_altitude>0</reference_altitude>
+            <pressure>
+                <noise type="gaussian">
+                    <mean>0</mean>
+                    <stddev>1.0</stddev> <!-- ~0.1–1 Pa realistic barrier noise -->
+                </noise>
+            </pressure>
+          </air_pressure>
+        </sensor>
         </link>
         <link name="crazyflie/m1_prop">
-            <pose frame="">0.048 -0.048 0.021 0 0 0</pose>
+            <pose >0.048 -0.048 0.021 0 0 0</pose>
             <inertial>
-                <pose frame="">0 0 0 0 -0 0</pose>
+                <pose >0 0 0 0 -0 0</pose>
                 <mass>0.0008</mass>
                 <inertia>
                     <ixx>0.000000002*70</ixx>
@@ -48,7 +91,7 @@
                 </inertia>
             </inertial>
             <visual name="crazyflie/m1_visual">
-                <pose frame="">0 0 0 0 -0 0</pose>
+                <pose >0 0 0 0 -0 0</pose>
                 <geometry>
                     <mesh>
                         <scale>1 1 1</scale>
@@ -58,9 +101,9 @@
             </visual>
         </link>
         <link name="crazyflie/m2_prop">
-            <pose frame="">-0.048 -0.048 0.021 0 0 0</pose>
+            <pose >-0.048 -0.048 0.021 0 0 0</pose>
             <inertial>
-                <pose frame="">0 0 0 0 -0 0</pose>
+                <pose >0 0 0 0 -0 0</pose>
                 <mass>0.0008</mass>
                 <inertia>
                     <ixx>0.000000002*50</ixx>
@@ -72,7 +115,7 @@
                 </inertia>
             </inertial>
             <visual name="crazyflie/m2_visual">
-                <pose frame="">0 0 0 0 -0 0</pose>
+                <pose >0 0 0 0 -0 0</pose>
                 <geometry>
                     <mesh>
                         <scale>1 1 1</scale>
@@ -82,9 +125,9 @@
             </visual>
         </link>
         <link name="crazyflie/m3_prop">
-            <pose frame="">-0.048 0.048 0.021 0 0 0</pose>
+            <pose >-0.048 0.048 0.021 0 0 0</pose>
             <inertial>
-                <pose frame="">0 0 0 0 -0 0</pose>
+                <pose >0 0 0 0 -0 0</pose>
                 <mass>0.0008</mass>
                 <inertia>
                     <ixx>0.000000002*50</ixx>
@@ -96,7 +139,7 @@
                 </inertia>
             </inertial>
             <visual name="crazyflie/m3_visual">
-                <pose frame="">0 0 0 0 -0 0</pose>
+                <pose >0 0 0 0 -0 0</pose>
                 <geometry>
                     <mesh>
                         <scale>1 1 1</scale>
@@ -106,9 +149,9 @@
             </visual>
         </link>
         <link name="crazyflie/m4_prop">
-            <pose frame="">0.048 0.048 0.021 0 0 0</pose>
+            <pose >0.048 0.048 0.021 0 0 0</pose>
             <inertial>
-                <pose frame="">0 0 0 0 -0 0</pose>
+                <pose >0 0 0 0 -0 0</pose>
                 <mass>0.0008</mass>
                 <inertia>
                     <ixx>0.000000002*50</ixx>
@@ -120,7 +163,7 @@
                 </inertia>
             </inertial>
             <visual name="crazyflie/m4_visual">
-                <pose frame="">0 0 0 0 -0 0</pose>
+                <pose >0 0 0 0 -0 0</pose>
                 <geometry>
                     <mesh>
                         <scale>1 1 1</scale>
